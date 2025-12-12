@@ -1,0 +1,16 @@
+﻿@namespace Workshop_7
+
+<div class="student-profile">
+    <img src="@photoPath" alt="Student photo" style="max-width:200px; height:auto; border-radius:4px;" />
+    <h2>@studentName</h2>
+    <p>@courseName</p>
+    <p>Batch Year: @batchYear</p>
+</div>
+
+@code {
+    string photoPath = "images/student1.jpg";
+    string studentName = "Student Name";
+    string courseName = ".NET MAUI Hybrid Training";
+    string batchYear = "2025";
+}
+    

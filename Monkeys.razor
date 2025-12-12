@@ -1,0 +1,116 @@
+@page "/monkeys"
+@namespace Workshop_7
+
+<h1>Monkeys</h1>
+
+@if (monkeys == null || monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <div class="monkey-list">
+        @foreach (var m in monkeys)
+        {
+            <div class="monkey-item">
+                <img src="@m.Image" alt="@m.Name" />
+                <div class="monkey-content">
+                    <h2>@m.Name</h2>
+                    <p class="location">@m.Location</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <p class="more-link">More Monkeys on <a href="https://github.com/jamesmontemagno/app-monkeys" target="_blank" rel="noopener noreferrer">this link</a>.</p>
+}
+
+<style>
+    .monkey-list {
+        display: flex;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+        margin-top: 0.75rem;
+    }
+
+    .monkey-item {
+        width: 260px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 6px 14px rgba(18, 18, 18, 0.08);
+        border: 1px solid rgba(0,0,0,0.06);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .monkey-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 26px rgba(18, 18, 18, 0.12);
+    }
+
+    .monkey-item img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .monkey-content {
+        padding: 0.75rem;
+    }
+
+    .monkey-content h2 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.05rem;
+    }
+
+    .monkey-content .location {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+    .more-link {
+        margin-top: 1rem;
+    }
+
+    .more-link a {
+        color: #0078d4;
+        text-decoration: none;
+    }
+
+    .more-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+@code {
+    class Monkey
+    {
+        public string Name { get; set; }
+        public string Location { get; set; }
+        public string Image { get; set; }
+    }
+
+    List<Monkey> monkeys = new List<Monkey>
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+        }
+    };
+}
